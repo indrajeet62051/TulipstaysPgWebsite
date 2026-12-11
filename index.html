@@ -1725,6 +1725,12 @@ fbq('track', 'PageView');
       });
     }
 
+    // Meta Pixel enquiry tracking
+if (typeof fbq === 'function') {
+  fbq('track', 'Lead', {
+    method: 'whatsapp'
+  });
+}
     
     window.open('https://wa.me/917079726621?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
     document.getElementById('formWrap').style.display = 'none';
@@ -1777,9 +1783,38 @@ document.addEventListener('click', function(e) {
     });
   }
 });
+</script>  
+
+<!-- Meta Pixel Lead Tracking -->
+<script>
+document.addEventListener('click', function(e) {
+  var link = e.target.closest('a[href]');
+  if (!link || typeof fbq !== 'function') return;
+
+  var href = link.getAttribute('href').toLowerCase();
+
+  if (href.includes('wa.me/') || href.includes('api.whatsapp.com/')) {
+    fbq('track', 'Contact', {
+      method: 'whatsapp'
+    });
+  }
+
+  else if (href.startsWith('tel:')) {
+    fbq('track', 'Contact', {
+      method: 'phone'
+    });
+  }
+
+  else if (
+    href.includes('maps.app.goo.gl/') ||
+    href.includes('google.com/maps') ||
+    href.includes('goo.gl/maps') ||
+    href.includes('maps.google.com')
+  ) {
+    fbq('trackCustom', 'DirectionsClick');
+  }
+});
 </script>
-
-
   
 </body>
 </html>
