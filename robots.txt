@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tulipstayspg.com/sitemap.xml
+Sitemap: https://tulipstays-pg-website.vercel.app/sitemap.xml
