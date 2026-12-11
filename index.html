@@ -1253,7 +1253,7 @@ fbq('track', 'PageView');
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg> Office &amp; business areas</li>
         </ul>
         <div class="loc-actions">
-          <a class="btn btn-primary" href="https://maps.app.goo.gl/eNPQr2JQLQTbNmTp6" target="_blank" rel="noopener">
+          <a class="btn btn-primary" href="https://maps.app.goo.gl/eNPQr2JQLQTbNmTp6" target="_blank" rel="noopener" onclick="if(typeof fbq === 'function') fbq('trackCustom', 'DirectionsClick');">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
             Get Directions
           </a>
@@ -1811,7 +1811,7 @@ document.addEventListener('click', function(e) {
     href.includes('goo.gl/maps') ||
     href.includes('maps.google.com')
   ) {
-    fbq('trackCustom', 'DirectionsClick');
+// fbq('trackCustom', 'DirectionsClick');
   }
 });
 </script>
